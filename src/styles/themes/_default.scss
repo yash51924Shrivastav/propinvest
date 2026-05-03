@@ -1,0 +1,93 @@
+// ============================================================
+// DEFAULT BRAND THEME — PropInvest
+// ============================================================
+// This file contains ONLY raw token values.
+// Swap this entire file (or override via CSS custom props at
+// runtime) to white-label the entire application.
+//
+// Naming convention: --pi-{category}-{variant}
+// "pi" prefix prevents collision with Bootstrap's --bs-* vars.
+// ============================================================
+
+:root {
+  // ── Colour palette ─────────────────────────────────────────
+  --pi-color-brand-900:   #0d2240;   // darkest navy
+  --pi-color-brand-800:   #1a3c6e;   // primary (nav, CTA buttons)
+  --pi-color-brand-700:   #1e4d8c;
+  --pi-color-brand-600:   #2563b0;
+  --pi-color-brand-500:   #2e7d9a;   // secondary / accent
+  --pi-color-brand-400:   #4a9eba;
+  --pi-color-brand-300:   #7ec4d8;
+  --pi-color-brand-200:   #b8e0ec;
+  --pi-color-brand-100:   #e8f4f8;   // lightest tint
+
+  // ── Semantic colours ────────────────────────────────────────
+  --pi-color-success:     #2e7d4f;
+  --pi-color-danger:      #c0392b;
+  --pi-color-warning:     #e67e22;
+  --pi-color-info:        #2980b9;
+  --pi-color-light:       #f8f9fa;
+  --pi-color-dark:        #0f1f35;
+  --pi-color-surface:     #ffffff;   // card / form backgrounds
+  --pi-color-bg:          #f4f6f9;   // page background
+
+  // ── Typography ──────────────────────────────────────────────
+  --pi-font-family:       'Inter', system-ui, -apple-system, sans-serif;
+  --pi-font-size-base:    0.9375rem;  // 15px
+  --pi-font-size-sm:      0.8125rem;  // 13px
+  --pi-font-size-xs:      0.6875rem;  // 11px — micro labels, disclaimers
+  --pi-font-size-lg:      1.0625rem;  // 17px
+  --pi-font-weight-body:  400;
+  --pi-font-weight-semi:  600;
+  --pi-font-weight-bold:  700;
+  --pi-line-height:       1.6;
+
+  // ── Spacing (multiples of 4px base unit) ────────────────────
+  --pi-space-1:    0.25rem;   //  4px
+  --pi-space-2:    0.5rem;    //  8px
+  --pi-space-3:    0.75rem;   // 12px
+  --pi-space-4:    1rem;      // 16px
+  --pi-space-5:    1.25rem;   // 20px
+  --pi-space-6:    1.5rem;    // 24px
+  --pi-space-8:    2rem;      // 32px
+  --pi-space-10:   2.5rem;    // 40px
+  --pi-space-12:   3rem;      // 48px
+  --pi-space-16:   4rem;      // 64px
+
+  // ── Border & radius ─────────────────────────────────────────
+  --pi-radius-sm:   0.25rem;   //  4px
+  --pi-radius-md:   0.375rem;  //  6px — default Bootstrap
+  --pi-radius-lg:   0.625rem;  // 10px — cards, panels
+  --pi-radius-xl:   1rem;      // 16px — modals, large cards
+  --pi-radius-pill: 50rem;
+  --pi-border-color: #dee2e6;
+  --pi-border-width: 1px;
+
+  // ── Shadows ─────────────────────────────────────────────────
+  --pi-shadow-xs:   0 1px 3px rgba(0,0,0,0.06);
+  --pi-shadow-sm:   0 2px 8px rgba(0,0,0,0.07);
+  --pi-shadow-md:   0 4px 16px rgba(0,0,0,0.10);
+  --pi-shadow-lg:   0 8px 32px rgba(0,0,0,0.13);
+
+  // ── Focus ring ──────────────────────────────────────────────
+  --pi-focus-ring-color: rgba(26, 60, 110, 0.25);
+  --pi-focus-ring-width: 0.2rem;
+
+  // ── Motion ──────────────────────────────────────────────────
+  --pi-transition-fast:   0.15s ease;
+  --pi-transition-base:   0.2s ease;
+  --pi-transition-slow:   0.35s ease;
+
+  // ── Z-index scale ───────────────────────────────────────────
+  --pi-z-sticky:   100;
+  --pi-z-dropdown: 200;
+  --pi-z-modal:    300;
+  --pi-z-toast:    400;
+
+  // ── Skeleton shimmer gradient stops ─────────────────────────
+  // Two-shade shimmer used by .placeholder-shimmer in _components.scss.
+  // Kept as tokens so white-label themes can tune the shimmer to match
+  // their page background without touching any CSS rules.
+  --pi-shimmer-base:      #e8ecef;
+  --pi-shimmer-highlight: #f4f6f8;
+}

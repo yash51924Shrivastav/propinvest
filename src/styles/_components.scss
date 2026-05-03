@@ -1,0 +1,180 @@
+// ============================================================
+// COMPONENT SCSS EXTENSIONS
+// ============================================================
+// These are structural styles that can't be expressed with
+// Bootstrap utility classes alone (e.g. multi-state transitions,
+// pseudo-element decorations, compound selectors).
+//
+// RULES:
+//   1. Every block here must map to a named component in src/components/
+//      or src/features/. Comment which component it targets.
+//   2. No hex values — only CSS custom property tokens.
+//   3. Do not override Bootstrap's own component classes here.
+//      Override them in _bootstrap.scss (variable level) instead.
+//   4. Keep each block under 20 lines. If longer, the component
+//      likely needs to be split or restructured in React.
+// ============================================================
+
+// ── Navbar (components/layout/Navbar.tsx) ───────────────────
+.navbar {
+  // Thin bottom border for definition on light backgrounds
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  .nav-link {
+    border-radius: var(--pi-radius-md);
+    transition: background-color var(--pi-transition-fast);
+
+    &:hover,
+    &.active {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+  }
+}
+
+// ── Auth card (components/layout/AuthLayout.tsx) ─────────────
+// The auth page card needs a subtle top accent line to ground
+// the brand without a full header. Can't be done with BS utilities.
+.auth-card {
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    display: block;
+    height: 4px;
+    background: linear-gradient(
+      90deg,
+      var(--pi-color-brand-800) 0%,
+      var(--pi-color-brand-500) 100%
+    );
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+}
+
+// ── Property card image (features/properties/PropertyCard.tsx) ─
+// object-fit isn't a Bootstrap utility class — added here.
+.property-card-img {
+  height: 180px;
+  object-fit: cover;
+  border-radius: var(--pi-radius-lg) var(--pi-radius-lg) 0 0;
+}
+
+// ── Compact variant thumbnail ─────────────────────────────────
+// Fixed 72×72 square thumbnail for the compact / horizontal card layout.
+.property-thumb {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: var(--pi-radius-md);
+  flex-shrink: 0;
+}
+
+// ── Skeleton shimmer animation ───────────────────────────────
+// Bootstrap's .placeholder uses opacity — we layer a shimmer on top.
+// Gradient colours come from tokens so white-label themes can tune them.
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+
+.placeholder-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--pi-shimmer-base)      25%,
+    var(--pi-shimmer-highlight) 50%,
+    var(--pi-shimmer-base)      75%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+// ── Filter panel (features/properties/FilterPanel.tsx) ───────
+// Merges the search-icon wrapper visually with the input and highlights
+// both on focus.
+//
+// WHY :focus-within instead of .form-control:focus ~ .input-group-text:
+//   In the DOM, .input-group-text (the icon) comes BEFORE .form-control.
+//   CSS sibling combinators (~ and +) only look forward — they cannot
+//   select a preceding sibling. :focus-within fires on the parent whenever
+//   any descendant holds focus, which is exactly what we need here.
+.filter-search-group {
+  .input-group-text {
+    background-color: var(--pi-color-surface);
+    border-right: none;
+    transition: border-color var(--pi-transition-fast);
+  }
+
+  .form-control {
+    border-left: none;
+  }
+
+  &:focus-within {
+    .input-group-text {
+      border-color: var(--pi-color-brand-500);
+    }
+  }
+}
+
+// ── Password-strength meter (components/forms/PasswordInput.tsx) ──
+// Bootstrap's progress bar requires inline width for dynamic fills
+// (a documented pattern in the Bootstrap docs). We move the height
+// and transition here to keep the component free of static inline styles.
+.progress-xs {
+  height: 4px;
+
+  .progress-bar {
+    transition: width var(--pi-transition-base);
+  }
+}
+
+// ── Funding-progress bar (features/properties/PropertyDetailPage.tsx) ──
+.progress-sm {
+  height: 8px;
+
+  .progress-bar {
+    transition: width var(--pi-transition-base);
+  }
+}
+
+// ── Property detail hero (features/properties/PropertyDetailPage.tsx) ──
+// Responsive full-bleed hero image container — clamped between a
+// mobile minimum and a desktop maximum.
+.detail-hero {
+  position: relative;
+  overflow: hidden;
+  height: clamp(220px, 40vw, 420px);
+}
+
+.detail-hero-img {
+  width:          100%;
+  height:         100%;
+  object-fit:     cover;
+  object-position: center;
+}
+
+// Gradient text-contrast overlay at the bottom of the hero.
+// rgba values are intentional — purely a contrast layer, not a brand colour.
+.detail-hero-overlay {
+  position: absolute;
+  bottom:   0;
+  left:     0;
+  right:    0;
+  padding:  var(--pi-space-8) var(--pi-space-6) var(--pi-space-5);
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+}
+
+// ── KYC step indicator (features/kyc/KycPage.tsx) ────────────
+// Fixed 28×28px circle for the multi-step wizard step numbers.
+.kyc-step-circle {
+  width:  1.75rem;   // 28px
+  height: 1.75rem;   // 28px
+}
+
+// ── KYC submitted details table (features/kyc/KycPage.tsx) ───
+// Fixes the label column to 40% so the value column expands to fill the rest.
+.kyc-details-label-col {
+  width: 40%;
+}

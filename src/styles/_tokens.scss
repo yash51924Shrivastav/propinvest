@@ -1,0 +1,33 @@
+// ============================================================
+// TOKEN DOCUMENTATION FILE
+// ============================================================
+// This file is intentionally EMPTY of SCSS rules.
+// It exists as a reference: the authoritative list of design
+// tokens lives in themes/_default.scss as CSS custom properties.
+//
+// WHY CSS CUSTOM PROPERTIES (not SCSS vars) for application tokens:
+//
+//   SCSS vars:      compile-time, disappear from output, not inspectable
+//   CSS custom props: runtime, inspectable in DevTools, can be overridden
+//                     by a <style> tag injection (no rebuild for white-label)
+//
+// Token categories defined in themes/_default.scss:
+//   --pi-color-brand-*       Brand palette (900 darkest → 100 lightest)
+//   --pi-color-{semantic}    success, danger, warning, info, dark, light
+//   --pi-color-surface       Card / form background
+//   --pi-color-bg            Page background
+//   --pi-font-family         Body font stack
+//   --pi-font-size-*         sm / base / lg
+//   --pi-font-weight-*       body / semi / bold
+//   --pi-space-{n}           4px-grid spacing (1=4px, 2=8px … 16=64px)
+//   --pi-radius-*            sm / md / lg / xl / pill
+//   --pi-shadow-*            xs / sm / md / lg
+//   --pi-focus-ring-*        color / width
+//   --pi-transition-*        fast / base / slow
+//   --pi-z-*                 sticky / dropdown / modal / toast
+//
+// Bootstrap compile-time palette (in _bootstrap.scss):
+//   These are DUPLICATE hex values that Bootstrap's Sass colour
+//   maths require. Keep them in sync with themes/_default.scss manually.
+//   They are ONLY used by Bootstrap internals — nowhere in app code.
+// ============================================================

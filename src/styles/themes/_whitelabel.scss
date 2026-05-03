@@ -1,0 +1,42 @@
+// ============================================================
+// WHITE-LABEL OVERRIDE EXAMPLE — "FinanceFirst" client
+// ============================================================
+// HOW TO WHITE-LABEL:
+//   1. Copy this file, rename it for the client (e.g. _financefirst.scss)
+//   2. Override only the tokens you need — rest inherit from _default.scss
+//   3. In index.scss, swap the theme import:
+//        @use 'themes/financefirst' as theme;
+//   4. Zero Bootstrap variables touched — entire reskin from tokens alone.
+//
+// WHY CSS CUSTOM PROPS (not SCSS vars) for white-label:
+//   SCSS vars are compile-time. If a client wants runtime theming
+//   (e.g. their admin sets their brand colour in a dashboard), CSS custom
+//   props can be injected via a <style> tag without a rebuild.
+// ============================================================
+
+:root {
+  // Client uses a deep forest green brand instead of navy
+  --pi-color-brand-900:   #0a2214;
+  --pi-color-brand-800:   #1b4332;   // primary
+  --pi-color-brand-700:   #2d6a4f;
+  --pi-color-brand-600:   #40916c;
+  --pi-color-brand-500:   #52b788;   // secondary / accent
+  --pi-color-brand-400:   #74c69d;
+  --pi-color-brand-300:   #95d5b2;
+  --pi-color-brand-200:   #b7e4c7;
+  --pi-color-brand-100:   #d8f3dc;
+
+  --pi-color-dark:        #081c15;
+  --pi-color-bg:          #f0faf3;
+
+  // Client uses a rounded, friendly radius scale
+  --pi-radius-md:   0.5rem;
+  --pi-radius-lg:   0.875rem;
+  --pi-radius-xl:   1.25rem;
+
+  // Client font
+  --pi-font-family: 'DM Sans', system-ui, sans-serif;
+
+  // Focus ring matches their brand
+  --pi-focus-ring-color: rgba(27, 67, 50, 0.25);
+}

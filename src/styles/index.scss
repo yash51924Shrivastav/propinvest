@@ -1,0 +1,31 @@
+// ============================================================
+// DESIGN SYSTEM ENTRY POINT
+// ============================================================
+// Import order is load-order-sensitive. Do NOT reorder.
+//
+// Layer 1: Token values (CSS custom properties — runtime-swappable)
+// Layer 2: Bootstrap variable overrides + Bootstrap itself
+// Layer 3: Custom utilities (single-purpose classes)
+// Layer 4: Component extensions (structural styles)
+//
+// TO WHITE-LABEL:
+//   Replace 'themes/default' with 'themes/whitelabel' and rebuild.
+//   OR inject a <style> tag that overrides --pi-* custom props
+//   at runtime — no rebuild required for colour/radius/font swaps.
+//
+// THIS FILE IS THE ONLY SCSS IMPORTED IN main.tsx.
+// ============================================================
+
+// Layer 1 — CSS custom property token values (runtime-swappable)
+// Swap 'themes/default' → 'themes/whitelabel' for a full client rebrand.
+@import 'themes/default';
+
+// Layer 2 — Bootstrap variable overrides + Bootstrap itself
+// _bootstrap.scss sets $primary etc. and then @imports Bootstrap.
+@import 'bootstrap';
+
+// Layer 3 — utility classes
+@import 'utilities';
+
+// Layer 4 — component structural styles
+@import 'components';

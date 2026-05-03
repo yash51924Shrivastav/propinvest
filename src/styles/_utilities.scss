@@ -1,0 +1,159 @@
+// ============================================================
+// CUSTOM UTILITY CLASSES
+// ============================================================
+// RULES for adding utilities here:
+//   1. The class must be reused in 3+ places to justify adding it.
+//   2. Name it like Bootstrap: single-purpose, predictable.
+//   3. Document the Figma component / use case it maps to.
+//   4. NEVER hard-code a hex value — always use CSS custom props.
+//   5. Classes here are GLOBAL — prefer Bootstrap utilities first.
+//      Only add here if Bootstrap has no equivalent.
+//
+// FIGMA → BOOTSTRAP CLASS MAPPING GUIDE
+// ─────────────────────────────────────
+// Figma token          Bootstrap class          Notes
+// ────────────────────────────────────────────────────────
+// font-weight/bold   → fw-bold                 Don't use font-weight:700 inline
+// color/primary      → text-primary            Never color:#1a3c6e inline
+// spacing/16px       → p-3 / m-3              $spacer × 1 = 16px = "3" in BS scale
+// spacing/24px       → p-4 / m-4              $spacer × 1.5 = 24px = "4" in BS scale
+// spacing/32px       → p-5 / m-5              Use gap-4 in flex/grid contexts
+// radius/card        → rounded-3              Matches $border-radius-lg
+// shadow/card        → shadow-sm              Matches $card-box-shadow
+// surface            → bg-white               Card / form backgrounds
+// page-bg            → bg-light               #f4f6f9
+// ============================================================
+
+// ── Interactive states ───────────────────────────────────────
+
+// Figma: card with hover elevation
+// Use on: PropertyCard, any clickable card container
+.card-hover {
+  transition: transform var(--pi-transition-base), box-shadow var(--pi-transition-base);
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--pi-shadow-md);
+  }
+
+  &:focus-within {
+    box-shadow: var(--pi-shadow-md);
+    outline: var(--pi-focus-ring-width) solid var(--pi-focus-ring-color);
+  }
+}
+
+// ── Status badges ────────────────────────────────────────────
+
+// Figma: "Verified" badge on property cards
+.badge-verified {
+  background-color: var(--pi-color-success);
+  color: #fff;
+}
+
+// ── Form elements ────────────────────────────────────────────
+
+// Figma: OTP input box (6-cell row)
+// NOT using Bootstrap's form-control for this because it
+// needs fixed square dimensions that don't fit the fluid model.
+.otp-input {
+  width: 3rem;
+  height: 3.25rem;
+  font-size: 1.5rem;
+  font-weight: var(--pi-font-weight-bold);
+  text-align: center;
+  border: 2px solid var(--pi-border-color);
+  border-radius: var(--pi-radius-md);
+  transition: border-color var(--pi-transition-fast), box-shadow var(--pi-transition-fast);
+
+  &:focus {
+    border-color: var(--pi-color-brand-800);
+    outline: none;
+    box-shadow: 0 0 0 var(--pi-focus-ring-width) var(--pi-focus-ring-color);
+  }
+
+  &.is-invalid {
+    border-color: var(--pi-color-danger);
+  }
+}
+
+// ── Layout helpers ───────────────────────────────────────────
+
+// Figma: "Section" — consistent top/bottom padding for page sections
+.section-pad {
+  padding-top: var(--pi-space-12);
+  padding-bottom: var(--pi-space-12);
+}
+
+// Figma: "Hero" — larger padding variant
+.section-pad-lg {
+  padding-top: var(--pi-space-16);
+  padding-bottom: var(--pi-space-16);
+}
+
+// ── Typography helpers ───────────────────────────────────────
+
+// Figma: "Label / Overline" — all-caps micro label above headings
+.text-overline {
+  font-size: 0.6875rem;       // 11px
+  font-weight: var(--pi-font-weight-semi);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pi-color-brand-500);
+}
+
+// Figma: "Stat value" — large number display (dashboards, property metrics)
+.text-stat {
+  font-size: 1.75rem;
+  font-weight: var(--pi-font-weight-bold);
+  line-height: 1.1;
+}
+
+// ── Metric tile ──────────────────────────────────────────────
+
+// Figma: "Metric / Tile" — the 3-column stat block inside PropertyCard
+// Using a utility class prevents copy-pasting the same 5 BS classes
+// in every card-like component.
+.metric-tile {
+  background-color: var(--pi-color-bg);
+  border-radius: var(--pi-radius-md);
+  padding: var(--pi-space-2) var(--pi-space-3);
+  text-align: center;
+}
+
+// ── Page-level scaffolding ───────────────────────────────────
+
+// Ensures bg-light uses the token value, not Bootstrap's hardcoded #f8f9fa
+// This is overridden in white-label themes via --pi-color-bg.
+.page-bg {
+  background-color: var(--pi-color-bg) !important;
+}
+
+// ── Avatar ───────────────────────────────────────────────────
+
+// Figma: circular avatar container (80px). Used on ProfilePage and
+// anywhere an 80px circular user avatar appears.
+// Bootstrap has no fixed-size circle utility — nearest is .rounded-circle
+// which only handles shape, not size.
+.avatar-lg {
+  width:  5rem;   // 80px
+  height: 5rem;   // 80px
+}
+
+// ── Fine-print typography ─────────────────────────────────────
+
+// Figma: "caption / xs" — smaller than .small (13px), used for micro labels,
+// legal disclaimers, metric tile sub-labels.
+// .small = 13px; .text-xs = 11px = --pi-font-size-xs
+.text-xs {
+  font-size: var(--pi-font-size-xs);
+}
+
+// ── Sticky sidebar offset ────────────────────────────────────
+
+// Companion to Bootstrap's .sticky-top. Offsets the sticky element
+// by 1.5rem from the viewport top — prevents the element from butting
+// against the navbar edge.
+.sticky-top-offset {
+  top: var(--pi-space-6);   // 1.5rem = 24px
+}
